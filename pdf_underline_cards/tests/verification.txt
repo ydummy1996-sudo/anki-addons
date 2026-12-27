@@ -1,0 +1,61 @@
+PDF Underline Cards 1.1.18 verification
+--- Core/PDF regressions ---
+test_colors_and_legacy_marks (__main__.TestCore.test_colors_and_legacy_marks) ... ok
+test_crop (__main__.TestCore.test_crop) ... ok
+test_custom_template_not_overwritten (__main__.TestCore.test_custom_template_not_overwritten) ... ok
+test_existing_type_preserved (__main__.TestCore.test_existing_type_preserved) ... ok
+test_geometry_html (__main__.TestCore.test_geometry_html) ... ok
+test_horizontal_and_reverse_marks (__main__.TestCore.test_horizontal_and_reverse_marks) ... ok
+test_pen_geometry (__main__.TestCore.test_pen_geometry) ... ok
+test_reject_no_marks (__main__.TestCore.test_reject_no_marks) ... ok
+test_saved_mask_coordinates (__main__.TestCore.test_saved_mask_coordinates) ... ok
+test_state (__main__.TestCore.test_state) ... ok
+test_two_cards_one_media_file (__main__.TestCore.test_two_cards_one_media_file) ... ok
+test_upgrade_old_model_in_place (__main__.TestCore.test_upgrade_old_model_in_place) ... ok
+test_v113_upgrade_and_context (__main__.TestCore.test_v113_upgrade_and_context) ... ok
+test_v114_upgrade_reversible_preserves_cards (__main__.TestCore.test_v114_upgrade_reversible_preserves_cards) ... ok
+test_v115_migration_and_white_ink (__main__.TestCore.test_v115_migration_and_white_ink) ... ok
+test_v116_to_v1110_white_reveal_migration (__main__.TestCore.test_v116_to_v1110_white_reveal_migration) ... ok
+test_actual_pdf_engines (__main__.TestPdf.test_actual_pdf_engines) ... ok
+test_offline_ocr (__main__.TestPdf.test_offline_ocr) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 5.976s
+
+OK
+--- Qt widget regressions ---
+Toolbar hover, popup safety, stable viewport, gesture safety and context menu order verified
+Qt real window: palette visible only during editing; drag creates independent colored/patterned masks
+Saved masks persist, checkbox and shortcuts, distinct outlines, next card carries old masks, separate pages, reopen OK
+Actual Qt: delete mode click, right-click target, confirmed bulk deletion, undo (including after new card), draft preserved, next card excludes removed marks, page isolation, deletion persisted on reopen
+Qt: white mask preview/draft/saved/reveal/delete; pen/eraser/undo independent of mask draft; pen page isolation/persistence, saved-card overlay and media reuse; Ctrl+M minimize normal and fullscreen
+Default reading mode mouse selection + Cmd/Ctrl+C and context Copy, lazy extraction, stale-selection clearing, horizontal drag verified
+Continuous: two visible pages, lazy rendering, context click targets page 2, draft retained across page selection, full-resolution media; reader-only covers open/reclose/independent; text+clipboard; modifier wheel+native pinch handler; mode and covers persist
+Real popup retains fixed card-first/bookmark order at top, middle and bottom screen positions
+Exact drag then bookmark: cover excluded from card; white mask included; click opens/recloses; configured slots persisted
+Hand bookmark: left drag exact two-axis movement in continuous and single-page views, click toggle, mode switching, draft preservation and persistence verified
+Single-page default text copy and legacy text bookmark migration verified
+Unified undo: mask → pen → cover → reveal reversed from hand mode through bookmark/keys; deletion, eraser gesture, clear, cross-page chronology verified
+Live deck popup/show/save refresh verified: new empty and nested deck, rename, removed target blocked, filtered excluded, old API and error recovery, correct saved deck ID
+All reader key bindings, other-widget focus, Qt shortcut collision, Meta alias, and text-edit isolation verified
+Native reviewer routes Shift+J/K/L/H only for PDF card type
+--- Multi-page actual Qt and PDF tests ---
+Multi-page actual Qt/PDF: separate-page mouse drags, cross-boundary split, group undo, merged full-resolution PNG, exact mask/ink offsets, page-local saved state, single marked page despite navigation, non-continuous drafts, clear/undo and failure preservation verified
+Mixed page geometry and large image safety limit verified
+--- Excerpt unit/Qt regressions ---
+test_geometry (__main__.TestExcerpt.test_geometry) ... ok
+test_links_preserve_original (__main__.TestExcerpt.test_links_preserve_original) ... ok
+test_migrate_1115 (__main__.TestExcerpt.test_migrate_1115) ... ok
+test_parent_change_and_rollback (__main__.TestExcerpt.test_parent_change_and_rollback) ... ok
+test_restore_region_preserves_child (__main__.TestExcerpt.test_restore_region_preserves_child) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+OK
+QStandardPaths: wrong permissions on runtime directory /home/agent/.local/run, 0755 instead of 0700
+Excerpt Qt: native source image and pen, crop, inherited white mask, context save, persisted two-way links, duplicate blocked, new custom mask, immediate review refresh verified
+--- HTML reader regression (conversion double) ---
+QStandardPaths: wrong permissions on runtime directory /home/agent/.local/run, 0755 instead of 0700
+Actual Qt reader/PDF: HTML open/drop/recent, 2 pages, mask/card creation, cache, changed/reverted source, failure preservation, regular PDF isolation verified
+Tests use real Linux Qt widgets, PDF renderer and image composition; Anki host/collection are doubles. Native macOS Anki and native HTML WebEngine conversion not tested. Review template unchanged from 1.1.17.
